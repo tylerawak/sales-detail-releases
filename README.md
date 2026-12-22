@@ -19,6 +19,7 @@ data your Business Central permissions allow.
 - [Lot Numbers tab](#lot-numbers-tab)
 - [Columns tab](#columns-tab)
 - [Sheets & Output tab: file types](#sheets--output-tab-file-types)
+- [Splitting into several files](#splitting-into-several-files)
 - [Running a report](#running-a-report)
 - [Activity log](#activity-log)
 - [Presets](#presets)
@@ -346,6 +347,42 @@ replacing it.
 The bottom of the tab shows the app's version and Business Central environment, which
 are handy to include when you ask for help.
 
+## Splitting into several files
+
+Instead of one report for everything, you can make one file per salesperson, customer,
+state, or any other column. Choose it under **Split into files** on the Sheets & Output tab.
+
+![Split by salesperson: one file each, and the log listing them](images/17-split-files.png)
+
+- **One file for each different value.** Splitting by Salesperson makes one file per
+  salesperson in the report. Rows with no value go in a "(blank)" file.
+- **Up to three levels.** Use **then by** to split further. For example, Salesperson then
+  Ship to State makes one file for each salesperson and state they sold to.
+- **Each file is a complete report.** Its Data sheet has only its own rows, and its pivot
+  sheets ($ by Customer and the rest) are built from those rows alone.
+- **File names include the split values**, so the files don't overwrite each other, for
+  example `Summit Outdoor Supply - Sales Detail (2026-11-01 to 2026-11-30) - Salesperson AM.xlsx`.
+  Characters that aren't allowed in file names (such as `/`) become `_`, and very long
+  values are shortened. If two names would still clash, the second gets "(2)".
+- **The folder opens** when the files are saved, instead of each file, and **Open Last
+  Report** opens the folder too.
+- **Filters apply first.** Splitting by Salesperson with a filter for two customers gives
+  one file per salesperson who sold to those customers.
+- **Any file type works.** With CSV or tab-separated text, each split gets one file per sheet.
+
+Before saving, the app checks the files it's about to make:
+
+- If there would be more than 25 files, it tells you how many and asks before going ahead.
+- If any already exist, it lists them and asks before replacing them.
+- If one is open in Excel, it says so, and nothing is saved.
+- If no rows match your filters, no files are made.
+
+While the files are saving, **Cancel** stops after the current file. The log lists every
+file saved, then a summary of all the files together.
+
+Number columns (Quantity, prices, costs and amounts) can't be used to split. Splits are
+saved in presets.
+
 ## Running a report
 
 1. Choose the company, dates and options.
@@ -359,7 +396,7 @@ are handy to include when you ask for help.
 
 ![A finished report](images/11-report-finished.png)
 
-- **Cancel** stops a pull that's running.
+- **Cancel** stops a pull that's running, or the saving of [split files](#splitting-into-several-files).
 - **Open Last Report** opens the report you just made. If it made several files, it
   opens their folder.
 - **Open Folder** opens the save folder.
