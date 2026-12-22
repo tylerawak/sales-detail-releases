@@ -171,7 +171,7 @@ With no filters at all, the report includes every item and G/L account line in t
 ### Picking from a list
 
 **Pick...** appears next to columns the app has a list for: Customer ID, Customer Name,
-Salesperson, Item Number, Description, Item Cat Code, Item Type, Gen Prod Post Group,
+Salesperson, Payment Terms Code, Item Number, Description, Item Cat Code, Item Type, Gen Prod Post Group,
 Inv Post Group, Document Type, Line Type, Lot Allocation, the bill-to and ship-to
 states, and (once data is pulled) the G/L accounts in it. It works with **is**, **is not**,
 **is any of** and **is none of**.
@@ -204,7 +204,7 @@ The operators offered depend on the kind of column:
 | is blank / is not blank                                | ✓                |                |                                                      |
 
 Number columns are Quantity, Price, Line Price Amount, Cost, Line Cost Amount and Line
-Margin. Date columns are Posting Date (YYYY-MM-DD) and Month-Year (YYYY-MM). Every other
+Margin. Date columns are Posting Date and Due Date (YYYY-MM-DD) and Month-Year (YYYY-MM). Every other
 column is text.
 
 **Wildcards**
@@ -279,6 +279,18 @@ Number filter on the [Filters tab](#filters-tab).
 
 Tick the columns you want on the **Data** sheet. **Select All** and **Select None** help
 with big changes. Pivot sheets always use the full data, whatever columns you choose here.
+
+Two columns come from the customer's payment terms:
+
+- **Payment Terms Code**, next to Customer Name: the payment terms on the customer's card.
+- **Due Date**, next to Posting Date: the invoice's posting date plus the "Due Date
+  Calculation" of those payment terms. For example, terms of 30 days on an invoice posted
+  2026-11-02 give 2026-12-02. Credit memos have no due date, and neither do customers
+  with no payment terms.
+
+Both use the customer's terms as they are on the card now. If an invoice was given
+different terms, or its due date was changed by hand in Business Central, the due date in
+Business Central can differ from this one.
 
 ## Sheets & Output tab: file types
 
@@ -396,7 +408,8 @@ information, the **Lot Numbers** tab doesn't appear, and lot columns aren't offe
 | Posted invoices / credit memos                  | The Invoices / Credit memos checkboxes                                                                                         |
 | Lot information (item ledger and value entries) | Lot Numbers tab, Lot Number and Lot Allocation columns                                                                         |
 | Item cards                                      | Item detail columns (Description, Item Type, category, posting groups), for filters and on the Columns tab; the item pick list |
-| Customer cards                                  | Customer Name and Salesperson columns, for filters and on the Columns tab; the customer pick list                              |
+| Customer cards                                  | Customer Name, Salesperson and Payment Terms Code columns, for filters and on the Columns tab; the customer pick list          |
+| Customer cards and payment terms                | Due Date column, for filters and on the Columns tab                                                                            |
 | Invoice header details                          | PO, promo, address and shipping columns, for filters and on the Columns tab                                                    |
 
 Companies you can't access don't appear in the list at all. If you need access to
