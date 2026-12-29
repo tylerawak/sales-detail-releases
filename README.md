@@ -18,6 +18,7 @@ data your Business Central permissions allow.
 - [Filters tab](#filters-tab)
 - [Lot Numbers tab](#lot-numbers-tab)
 - [Columns tab](#columns-tab)
+- [Pivot Fields tab](#pivot-fields-tab)
 - [Sheets & Output tab: file types](#sheets--output-tab-file-types)
 - [Splitting into several files](#splitting-into-several-files)
 - [Running a report](#running-a-report)
@@ -279,7 +280,8 @@ Number filter on the [Filters tab](#filters-tab).
 ![Columns tab](images/07-columns.png)
 
 Tick the columns you want on the **Data** sheet. **Select All** and **Select None** help
-with big changes. Pivot sheets always use the full data, whatever columns you choose here.
+with big changes. These choices only affect the Data sheet: the pivot sheets have their own
+fields, on the [Pivot Fields tab](#pivot-fields-tab).
 
 Two columns come from the customer's payment terms:
 
@@ -292,6 +294,45 @@ Two columns come from the customer's payment terms:
 Both use the customer's terms as they are on the card now. If an invoice was given
 different terms, or its due date was changed by hand in Business Central, the due date in
 Business Central can differ from this one.
+
+## Pivot Fields tab
+
+![Pivot Fields tab with the default fields](images/18-pivot-fields.png)
+
+The pivot sheets total the report by month: one column per month, plus a Grandtotal. This
+tab sets which fields make up each pivot row, and in what order. There's one list for the
+three sheets by customer ($, Qty and Cost by Customer) and one for the three by item.
+
+The defaults are:
+
+- **By customer:** Customer ID, Customer Name, Document Number, Line Type, Item Number,
+  Description
+- **By item:** Item Number, Description, Line Type, Customer ID, Customer Name, Document
+  Number
+
+To change a list:
+
+- **Add Field** adds the field chosen in the box below the list, after the selected field (or
+  at the end when nothing is selected).
+- **Move Up** and **Move Down** move the selected field.
+- **Remove** takes the selected field out.
+- **Reset to Default** puts the list back to the defaults above.
+
+Rows are grouped under the first field, and each group gets a bold subtotal row. When the
+first field is Customer ID or Item Number and its name or description comes next, the group
+is the pair, as in the defaults. The line under each list says what the subtotals will be.
+In Excel the groups start collapsed: click **+** beside a subtotal to see its rows, or the
+**2** at the top left to expand them all.
+
+Fewer fields give shorter sheets. For example, just **Salesperson** and **Customer Name**
+gives one row per customer, subtotalled by salesperson. If the list has nothing after the
+group (for example only **Item Number** and **Description**), there are no subtotal rows,
+just one row per item.
+
+Number columns and Month-Year can't be used (the months are already the columns). Lot
+Number is left out when lot numbers aren't included, and the line under the list says so.
+A list can't be empty while any of its three sheets is selected. Pivot fields are saved in
+presets.
 
 ## Sheets & Output tab: file types
 
@@ -421,8 +462,8 @@ The log isn't saved anywhere, so it's gone when you close the app.
 
 ## Presets
 
-A preset saves all your settings, including filters, columns, sheets and
-file type, to a file you choose.
+A preset saves all your settings, including filters, columns, pivot fields, sheets,
+splits and file type, to a file you choose.
 
 - **Save Preset...** saves the current settings.
 - **Load Preset...** loads saved settings. If the preset names a different company you
@@ -448,6 +489,9 @@ information, the **Lot Numbers** tab doesn't appear, and lot columns aren't offe
 | Customer cards                                  | Customer Name, Salesperson and Payment Terms Code columns, for filters and on the Columns tab; the customer pick list          |
 | Customer cards and payment terms                | Due Date column, for filters and on the Columns tab                                                                            |
 | Invoice header details                          | PO, promo, address and shipping columns, for filters and on the Columns tab                                                    |
+
+A column that isn't offered for filters or on the Columns tab isn't offered on the Pivot Fields
+tab or for splitting either, and a preset can't add it back.
 
 Companies you can't access don't appear in the list at all. If you need access to
 something, ask your Business Central administrator.
