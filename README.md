@@ -7,14 +7,17 @@ report as an Excel workbook with pivot summaries, or as CSV, tab-separated text 
 You sign in with your own work Microsoft account. The app only shows the companies and
 data your Business Central permissions allow.
 
+**[Download the latest version](https://github.com/tylerawak/sales-detail-releases/releases/latest)** · [All versions and what changed](https://github.com/tylerawak/sales-detail-releases/releases)
+
 > All screenshots in this guide use made-up companies, customers, items and people.
 
 **Contents**
 
 - [Download and install](#download-and-install)
 - [Signing in and choosing a company](#signing-in-and-choosing-a-company)
-- [Dates and what to include](#dates-and-what-to-include)
+- [Dates](#dates)
 - [Pulling data](#pulling-data)
+- [Quick settings and all options](#quick-settings-and-all-options)
 - [Filters tab](#filters-tab)
 - [Lot Numbers tab](#lot-numbers-tab)
 - [Columns tab](#columns-tab)
@@ -33,13 +36,16 @@ data your Business Central permissions allow.
 
 ## Download and install
 
-Download the file for your computer from the [latest release](../../releases/latest):
+Click the file for your computer to download the newest version. The links always get
+the latest release, which is also listed on the [latest release page](https://github.com/tylerawak/sales-detail-releases/releases/latest).
 
-| Computer                             | File                            | Notes |
-| ------------------------------------ | ------------------------------- | ----- |
-| Windows 10 / 11                      | `SalesDetailReport-windows.exe` |       |
-| Mac with Apple silicon (M1 or newer) | `SalesDetailReport-macos.zip`   |       |
-| Linux (2022 or newer, 64-bit)        | `SalesDetailReport-linux`       |       |
+| Computer                             | Download                                                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
+| Windows 10 / 11                      | [SalesDetailReport-windows.exe](https://github.com/tylerawak/sales-detail-releases/releases/latest/download/SalesDetailReport-windows.exe) |
+| Mac with Apple silicon (M1 or newer) | [SalesDetailReport-macos.zip](https://github.com/tylerawak/sales-detail-releases/releases/latest/download/SalesDetailReport-macos.zip)     |
+| Linux (2022 or newer, 64-bit)        | [SalesDetailReport-linux](https://github.com/tylerawak/sales-detail-releases/releases/latest/download/SalesDetailReport-linux)             |
+
+Older versions and their release notes are on the [releases page](https://github.com/tylerawak/sales-detail-releases/releases).
 
 The app is a single file with no installer. Put it in a folder you can write to, such as
 your Documents folder, so it can update itself.
@@ -74,10 +80,16 @@ The company list shows only companies where you can read sales documents. When y
 company, the app checks what you can see there and loads its customers and items. **Ready**
 appears next to the company when it's done.
 
-Click **Refresh** if a company was added or your access changed. **Sign out** ends your
+Click **Refresh** if a company was added or your access changed, or to include documents
+posted since your last report (see [Pulling data](#pulling-data)). **Sign out** ends your
 session. You also need to sign in again each time you open the app.
 
-## Dates and what to include
+The window is laid out in three numbered steps: **1** choose the company, **2** choose the
+dates, and **3** click **Run Report**. For most reports, that's all you need.
+
+**User Guide**, at the top of the window, opens this guide in your web browser.
+
+## Dates
 
 **Dates:** choose a preset, or type your own **From** and **To** dates as YYYY-MM-DD
 (for example `2026-11-30`). Leave either box blank for no limit. Typing a date switches the
@@ -92,15 +104,11 @@ preset to **Custom**.
 | Last year                         | All of last year                        |
 | All time                          | Everything                              |
 
-**Include:**
-
-- **Invoices** and **Credit memos**: which posted documents to report. Credit memo
-  quantities and amounts appear as negatives.
-- **Item lines** and **G/L account lines**: which kinds of document lines to report. The
-  [default filters](#default-filters) limit G/L account lines to certain accounts.
-
-These checkboxes, like everything below the dates, are applied to data already pulled,
-so changing them never pulls data again.
+The report includes posted invoices and credit memos (credit memo quantities and amounts
+appear as negatives), with both item lines and G/L account lines. The
+[default filters](#default-filters) limit G/L account lines to certain accounts. To report
+only invoices, only credit memos, only item lines or only G/L account lines, add a
+**Document Type** or **Line Type** filter (see [examples](#examples)).
 
 ## Pulling data
 
@@ -109,20 +117,9 @@ keeps it in memory while the app is open. Every filter and option is then applie
 data, so you can change filters, lot settings, columns or file type and run the report
 again within seconds, without waiting for Business Central.
 
-The **Data** line under the dates shows what's loaded:
-
-| It says                                                         | Meaning                                                                                                   |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| "No data pulled yet"                                            | Nothing is loaded for this company. **Run Report** pulls it first, or click **Pull Data** to pull it now. |
-| "*N* documents, *N* lines for *dates* (pulled *time*)" in green | Data is loaded for the dates shown. Run Report uses it without pulling again.                             |
-| "The dates changed..." in orange                                | You changed the dates after pulling. Nothing is pulled until you ask.                                     |
-
-Only the dates decide what's pulled. Changing them never starts a pull by itself:
-
-![The dates changed after pulling](images/15-dates-changed.png)
-
-- Click **Pull Data** to pull the new dates.
-- Or click **Run Report**, and the app asks what to do:
+The first report for a company pulls the data. Later reports reuse it, as long as the
+company and dates are the same. Changing the dates never starts a pull by itself. Click
+**Run Report**, and the app asks what to do:
 
 ![Asking whether to pull the new dates](images/16-repull-prompt.png)
 
@@ -130,11 +127,52 @@ Only the dates decide what's pulled. Changing them never starts a pull by itself
 - **No** runs the report on the data already pulled, and names the file for those dates.
 - **Cancel** does nothing.
 
-To pick up documents posted since you pulled, click **Pull Data** again. If the dates
-haven't changed, the app asks first. Choosing another company, signing out or closing the
-app clears the pulled data.
+To include documents posted since the data was pulled, click **Refresh** next to the
+company. The next report then pulls fresh data. Choosing another company, signing out or
+closing the app also clears the pulled data.
+
+## Quick settings and all options
+
+When the app opens, it shows **Quick settings**: only what most reports need.
+
+![Quick settings](images/19-simple-view.png)
+
+It has the file type, the folder the report is saved in, and whether to open the report
+when it's finished. Everything else (filters, lot numbers, columns, pivot rows, sheets and
+splitting into several files) keeps its settings, whether or not you can see them.
+
+To change those, turn on **Show all options** (at the right, above the options). The
+window grows to show every option on tabs, described in the sections below. The **Sheets &
+Output** tab opens first, since it has the same file type and folder settings as Quick
+settings. Turn **Show all options** off to go back to Quick settings, and the window
+shrinks again. The app opens in Quick settings each time.
+
+The window always fits what it shows, and it can't be resized by dragging. It's the same
+size for every tab, and choosing another file type or splitting into files doesn't change
+it. It only grows when you open the log, and shrinks when you close it. The only
+lists that scroll are the filters, when there are more than fit, and the log.
+
+### Tooltips
+
+Rest the pointer on a button, box or checkbox for a moment to see a short explanation
+of what it does.
+
+![The tooltip for the Company list](images/21-tooltip.png)
+
+On the Filters tab, the hint next to a filter's value box is shortened to fit. Rest the
+pointer on the hint, or on the value box, to see all of it.
+
+### Dark mode
+
+The app follows your computer's light or dark setting (on Windows: **Settings >
+Personalization > Colors > Choose your mode**; on a Mac: **System Settings > Appearance**).
+If you change that setting while the app is open, it switches within a few seconds.
+
+![Dark mode](images/20-dark-mode.png)
 
 ## Filters tab
+
+The tabs in the next few sections appear when **Show all options** is on.
 
 All filtering happens on this tab, with any number of filters on any column. The tab's
 name shows how many filters you have, for example **Filters (6)**. Filters apply to the
@@ -164,7 +202,8 @@ With no filters at all, the report includes every item and G/L account line in t
 1. Click **Add Filter**. A new filter starts as **Customer ID · is any of**.
 2. Choose a **column**, then an **operator**, and type a **value**, or click **Pick...**
    to choose values from a list. The hint to the right says what the value should look like.
-3. Add more filters as needed. **Remove** deletes one, and **Clear Filters** deletes them
+3. Add more filters as needed. When there are more than fit, the list scrolls.
+   **Remove** deletes one, and **Clear Filters** deletes them
    all, including the defaults.
 4. Choose whether rows must match **all of these filters** or **any of these filters**.
    With "any", a row only needs to pass one filter. The default filters then stop
@@ -228,7 +267,7 @@ column is text.
 - Text comparisons such as "is greater than" go alphabetically. Rows with an empty value
   never match them.
 
-**Examples**
+### Examples
 
 | To get...                            | Filter                                                    |
 | ------------------------------------ | --------------------------------------------------------- |
@@ -242,6 +281,8 @@ column is text.
 | A PO number pattern                  | PO Number · contains · `2026*-A`                          |
 | First half of a month                | Posting Date · is between · `2026-11-01` and `2026-11-15` |
 | A lot family                         | Lot Number · is · `LT241*`                                |
+| Only invoices (no credit memos)      | Document Type · is · `Invoice`                            |
+| Only item lines (no G/L account lines) | Line Type · is · `Item`                                 |
 
 **Good to know**
 
@@ -338,6 +379,9 @@ presets.
 
 ![Sheets & Output tab with Excel selected](images/09-output-excel.png)
 
+The file type, the folder and **Open the report when it's finished** are also in Quick
+settings. Changing them in one place changes them in the other.
+
 **File type:**
 
 | Type                      | Best for                             | What you get                                                                                                                                       |
@@ -385,8 +429,8 @@ Very large reports: Excel holds up to 1,048,576 rows per sheet, so extra rows co
 runs apart, for example "West region". If the file already exists, the app asks before
 replacing it.
 
-The bottom of the tab shows the app's version and Business Central environment, which
-are handy to include when you ask for help.
+The app's version is next to its name at the top. Rest the pointer on it to see the
+Business Central environment too. Both are handy to include when you ask for help.
 
 ## Splitting into several files
 
@@ -430,10 +474,11 @@ saved in presets.
 2. Click **Run Report**. If no data is loaded yet, the app pulls it first. If the dates
    changed since the last pull, it asks what to do (see [Pulling data](#pulling-data)).
    Otherwise, it uses the data already pulled and finishes in seconds.
-3. The progress bar moves while the report runs, and the Activity log shows each step.
-4. When it's done, the log shows where the report was saved and a summary: rows,
-   documents, customers, items, quantity, sales, cost and margin. If you chose "one row
-   per lot", it also shows how many lot splits were estimated.
+3. The progress bar moves while the report runs, and the line at the bottom of the window
+   shows each step.
+4. When it's done, that line shows a summary: rows, documents, customers, items, quantity,
+   sales, cost and margin. Click **Show Details** to see where the report was saved and,
+   if you chose "one row per lot", how many lot splits were estimated.
 
 ![A finished report](images/11-report-finished.png)
 
@@ -441,8 +486,8 @@ saved in presets.
 - **Open Last Report** opens the report you just made. If it made several files, it
   opens their folder.
 - **Open Folder** opens the save folder.
-- Turn off **Open the report when it's finished** on the Sheets & Output tab if you don't
-  want the report to open by itself.
+- Turn off **Open the report when it's finished** (in Quick settings or on the Sheets &
+  Output tab) if you don't want the report to open by itself.
 
 If the report file is open in Excel, the app says so **before** the run starts, so close it
 and click Run Report again. Reports are saved through a temporary file, so a failed save
@@ -450,8 +495,11 @@ never leaves a half-written report.
 
 ## Activity log
 
-The log at the bottom is small by default. Click **Expand** for a bigger view, and
-**Collapse** to shrink it again.
+The bottom of the window shows one line: the latest thing the app did. It's green when
+something finished and red when something went wrong. Click **Show Details** to see the
+full log of everything the app has done since it opened, and **Hide Details** to go back
+to the single line. If something goes wrong, the full log opens by itself, so the details
+are there when you need them.
 
 ![The activity log expanded](images/12-activity-expanded.png)
 
@@ -483,7 +531,7 @@ information, the **Lot Numbers** tab doesn't appear, and lot columns aren't offe
 
 | Access                                          | Options that depend on it                                                                                                      |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Posted invoices / credit memos                  | The Invoices / Credit memos checkboxes                                                                                         |
+| Posted invoices / credit memos                  | Which documents are in the report: without access to one of them, the report has only the other                               |
 | Lot information (item ledger and value entries) | Lot Numbers tab, Lot Number and Lot Allocation columns                                                                         |
 | Item cards                                      | Item detail columns (Description, Item Type, category, posting groups), for filters and on the Columns tab; the item pick list |
 | Customer cards                                  | Customer Name, Salesperson and Payment Terms Code columns, for filters and on the Columns tab; the customer pick list          |
@@ -509,14 +557,16 @@ undamaged, replaces itself and reopens. Click **No** to keep working and update 
 Some updates are required. For those, the app asks you to update now or quit.
 
 If the app can't update itself, for example because its folder is read-only, it offers to
-open the download page so you can download the new version by hand.
+open the [download page](https://github.com/tylerawak/sales-detail-releases/releases/latest) so you can download the new version by hand, as
+described in [Download and install](#download-and-install). To see what changed in each
+version, read the [release notes](https://github.com/tylerawak/sales-detail-releases/releases).
 
 ## Privacy: what's kept on your computer
 
 Nothing, except what you save yourself: reports, presets, and log text you copy.
 
-- There's no settings file or log file, and your sign-in isn't saved. Settings go back to
-  their defaults each time you open the app.
+- There's no settings file or log file, and your sign-in isn't saved. Settings, including
+  Show all options, go back to their defaults each time you open the app.
 - While the app is open, its single file unpacks into a temporary folder. That folder is
   deleted when the app closes.
 - Pulled data is kept in memory only, never on disk. It's cleared when you choose
